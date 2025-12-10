@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Opening Khayyal App...</title>
+    <script>
+        // Get query parameters from URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const clubId = urlParams.get('id');
+        const stable = urlParams.get('stable');
+        
+        // Build deep link
+        const deepLink = `khayyal://club-details?id=${clubId}&stable=${stable || 'false'}`;
+        
+        // Try to open the app immediately
+        window.location.href = deepLink;
+        
+        // Fallback: If app doesn't open, show message
+        setTimeout(function() {
+            document.body.innerHTML = `
+                <div style="text-align: center; padding: 50px; font-family: Arial, sans-serif;">
+                    <h2>Opening Khayyal App...</h2>
+                    <p>If the app doesn't open automatically, <a href="${deepLink}">click here</a></p>
+                    <p style="margin-top: 20px; color: #666;">Or copy this link: <code>${deepLink}</code></p>
+                </div>
+            `;
+        }, 1000);
+    </script>
+</head>
+<body>
+    <div style="text-align: center; padding: 50px; font-family: Arial, sans-serif;">
+        <h2>Opening Khayyal App...</h2>
+        <p>Please wait...</p>
+    </div>
+</body>
+</html>
